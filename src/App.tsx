@@ -6,6 +6,7 @@ import {
   Mail,
   Code2,
   Sparkles,
+  ExternalLink,
 } from "lucide-react";
 
 import "./App.css";
@@ -30,14 +31,18 @@ const projects = [
       "An event ticketing platform focused on making event discovery and ticket purchasing easier.",
     technologies: ["JavaScript", "TypeScript", "Frontend", "Backend"],
     status: "In development",
+    githubUrl: "https://github.com/buckid/entryx",
+    demoUrl: "",
   },
   {
     name: "Open Source",
     category: "COMMUNITY CONTRIBUTIONS",
     description:
-      "Exploring open-source software, solving development issues and contributing to collaborative projects.",
+      "Contributing to open-source software by exploring codebases, solving development issues and collaborating with other developers.",
     technologies: ["Go", "TypeScript", "Git", "GitHub"],
     status: "Ongoing",
+    githubUrl: "https://github.com/buckid",
+    demoUrl: "",
   },
 ];
 
@@ -91,7 +96,7 @@ function App() {
           <a
             href="https://github.com/buckid"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="secondary-button"
           >
             <GitBranch size={18} /> GitHub
@@ -167,6 +172,35 @@ function App() {
               <div className="project-status">
                 {project.status}
               </div>
+
+              {(project.githubUrl || project.demoUrl) && (
+                <div className="project-links">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                    >
+                      <GitBranch size={16} />
+                      GitHub
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                    >
+                      Live Demo
+                      <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -183,25 +217,30 @@ function App() {
         </h2>
 
         <p>
-          I'm open to learning opportunities, collaboration
-          and connecting with other developers.
+          I'm open to software development internship
+          opportunities, collaborations and connecting
+          with other developers.
         </p>
 
         <div className="social-links">
           <a
             href="https://github.com/buckid"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <GitBranch size={18} /> GitHub
           </a>
 
           <a
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/david-edukpe-656261268"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <BriefcaseBusiness size={18} /> LinkedIn
+          </a>
+
+          <a href="mailto:vjfamzy@gmail.com">
+            <Mail size={18} /> Email Me
           </a>
         </div>
       </section>
@@ -214,7 +253,10 @@ function App() {
 
         <p>Designed & built with curiosity. © 2026</p>
 
-        <a href="mailto:vjfamzy@gmail.com" aria-label="Send email">
+        <a
+          href="mailto:vjfamzy@gmail.com"
+          aria-label="Send email"
+        >
           <Mail size={17} />
         </a>
       </footer>
